@@ -1,0 +1,125 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuello - Estudiantes que se trasladan diariamente</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">EcoHuello</a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Traslados Diarios</a></li>
+          <li><a href="cambios.html">Rutas y Transporte</a></li>
+          <li><a href="tecnologia.html">Acceso Fácil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Bienvenido a EcoHuello</h1>
+      <p>Optimiza tus traslados diarios hacia las bibliotecas municipales reduciendo emisiones y tiempos de viaje.</p>
+    </section>
+
+    <div class="two-columns">
+      <aside class="card" aria-labelledby="perfil-titulo">
+        <h2 id="perfil-titulo">Perfil del Estudiante</h2>
+        <div class="profile-header">
+          <p class="profile-name">Camila Mendoza</p>
+          <p class="profile-role">Estudiante Universitaria · Red Municipal</p>
+        </div>
+        <dl class="metrics-list">
+          <div class="metric-item">
+            <dt>Huella de carbono acumulada (mes)</dt>
+            <dd>14.8 kg CO₂</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Kilómetros recorridos en el mes</dt>
+            <dd>142.5 km</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Transporte habitual</dt>
+            <dd>Bus Metropolitano + Caminata</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <section class="card" aria-labelledby="rutas-titulo">
+        <h2 id="rutas-titulo">Rutas Disponibles</h2>
+        <form id="form-busqueda-rutas" class="search-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="ubicacion-actual">Ubicación actual</label>
+              <input type="text" id="ubicacion-actual" name="ubicacion-actual" value="Campus Universitario Norte" required>
+            </div>
+            <div class="form-group">
+              <label for="destino-biblioteca">Biblioteca destino</label>
+              <select id="destino-biblioteca" name="destino-biblioteca" required>
+                <option value="central">Biblioteca Municipal Central</option>
+                <option value="norte">Biblioteca Municipal Zona Norte</option>
+                <option value="sur">Biblioteca Municipal Zona Sur</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row align-end">
+            <div class="form-group">
+              <label for="criterio-orden">Ordenar y filtrar por</label>
+              <select id="criterio-orden" name="criterio-orden">
+                <option value="huella-asc">Menor huella de carbono (kg CO₂)</option>
+                <option value="tiempo-asc">Menor tiempo de viaje (min)</option>
+                <option value="huella-baja">Solo baja huella (≤ 0.8 kg CO₂)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn-primary">Actualizar Rutas</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="lista-rutas-disponibles" class="cards-grid" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section id="panel-simulacion-buses" class="card simulation-panel" aria-live="polite" hidden>
+      <div class="simulation-header">
+        <h2 id="simulacion-titulo">Simulación del Sistema de Buses</h2>
+        <button type="button" id="cerrar-simulacion" class="btn-secondary" aria-label="Cerrar panel de simulación">Cerrar</button>
+      </div>
+      <div id="simulacion-contenido" class="simulation-body"></div>
+    </section>
+
+    <section class="card ai-section" aria-labelledby="ia-titulo">
+      <div class="ai-header">
+        <div>
+          <span class="ai-badge">Sugerido por IA</span>
+          <h2 id="ia-titulo">Rutas Recomendadas para Ti</h2>
+        </div>
+        <button type="button" id="btn-motivo-ia" class="btn-secondary" aria-expanded="false" aria-controls="explicacion-ia">
+          ¿Por qué me recomiendan estas rutas?
+        </button>
+      </div>
+
+      <div id="explicacion-ia" class="ai-reason" hidden>
+        <p>Estas opciones se generan analizando tus últimos 12 viajes registrados entre las 08:00 y 10:00 h desde el sector norte hacia salas de estudio centrales, priorizando tramos con menor congestión vehicular y transbordos directos en corredores de baja emisión.</p>
+      </div>
+
+      <div id="lista-rutas-ia" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>EcoHuello - Red de Bibliotecas Municipales Sostenibles</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!-- tecnologia.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuello - Acceso Fácil y Lectura Clara</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">EcoHuello</a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Traslados Diarios</a></li>
+          <li><a href="cambios.html">Rutas y Transporte</a></li>
+          <li><a href="tecnologia.html" aria-current="page">Acceso Fácil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container easy-access-page">
+    <div class="sunlight-toggle-bar">
+      <button type="button" id="btn-modo-solar" class="btn-sunlight" aria-pressed="false">
+        Activar Alto Contraste Solar
+      </button>
+    </div>
+
+    <section class="hero-large">
+      <h1>Hola, bienvenido a EcoHuello</h1>
+      <p>Elige una de las 3 opciones grandes para ver tu impacto o buscar tu camino a la biblioteca.</p>
+    </section>
+
+    <section class="hub-grid" aria-label="Opciones principales de acceso fácil">
+      <button type="button" class="hub-card-btn" data-target="seccion-huella">
+        <span class="hub-number">1</span>
+        <strong class="hub-title">Huella de carbono</strong>
+        <span class="hub-desc">Escribe un número de emisiones y mira qué significa en árboles o viajes en auto.</span>
+      </button>
+
+      <button type="button" class="hub-card-btn" data-target="seccion-conversiones">
+        <span class="hub-number">2</span>
+        <strong class="hub-title">Conversiones de impacto</strong>
+        <span class="hub-desc">Calcula cuánto dinero y contaminación ahorras al caminar o usar bus.</span>
+      </button>
+
+      <button type="button" class="hub-card-btn" data-target="seccion-mis-rutas">
+        <span class="hub-number">3</span>
+        <strong class="hub-title">Mis rutas</strong>
+        <span class="hub-desc">Mira tus caminos disponibles hacia la biblioteca con letras grandes y claras.</span>
+      </button>
+    </section>
+
+    <section id="seccion-huella" class="card easy-section" aria-labelledby="titulo-huella">
+      <h2 id="titulo-huella">1. Calcular mi Huella de Carbono</h2>
+      <form id="form-huella-simple" class="easy-form">
+        <div class="form-group">
+          <label for="input-kg-co2" class="label-large">Ingresa tu huella de carbono (en kg de CO₂)</label>
+          <input type="number" id="input-kg-co2" name="input-kg-co2" class="input-large" min="0" step="0.1" value="5" required>
+        </div>
+        <button type="submit" class="btn-primary btn-large">Ver Equivalencias Claras</button>
+      </form>
+
+      <div id="resultado-equivalencias" class="easy-result-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="seccion-conversiones" class="card easy-section" aria-labelledby="titulo-conversiones">
+      <h2 id="titulo-conversiones">2. Conversiones de Impacto y Ahorro</h2>
+      <form id="form-conversion-simple" class="easy-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tipo-dato-conv" class="label-large">¿Qué deseas convertir?</label>
+            <select id="tipo-dato-conv" name="tipo-dato-conv" class="input-large">
+              <option value="km">Kilómetros recorridos sin auto</option>
+              <option value="viajes">Cantidad de traslados diarios en bus o a pie</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="valor-conv" class="label-large">Escribe la cantidad</label>
+            <input type="number" id="valor-conv" name="valor-conv" class="input-large" min="1" step="1" value="10" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-secondary btn-large">Calcular Ahorro</button>
+      </form>
+
+      <div class="table-responsive">
+        <table class="easy-table" aria-label="Tabla interactiva de conversiones de impacto">
+          <thead>
+            <tr>
+              <th scope="col">Actividad</th>
+              <th scope="col">Emisiones ahorradas</th>
+              <th scope="col">Dinero ahorrado</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-conversiones-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="seccion-mis-rutas" class="card easy-section" aria-labelledby="titulo-mis-rutas">
+      <div class="routes-easy-header">
+        <h2 id="titulo-mis-rutas">3. Mis Rutas a la Biblioteca</h2>
+        <div class="form-group filtro-facil">
+          <label for="filtro-rutas-facil" class="label-large">Ordenar rutas por:</label>
+          <select id="filtro-rutas-facil" name="filtro-rutas-facil" class="input-large">
+            <option value="facilidad">Más fáciles primero (sin transbordos)</option>
+            <option value="distancia">Más cortas primero (menor distancia)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="lista-rutas-faciles" class="easy-routes-list" aria-live="polite"></div>
+
+      <div id="confirmacion-ruta-facil" class="easy-confirmation" role="status" aria-live="polite" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>EcoHuello - Red de Bibliotecas Municipales Sostenibles</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

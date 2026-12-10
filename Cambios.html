@@ -1,0 +1,118 @@
+<!-- cambios.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoHuello - Bicicleta y Transición al Transporte Público</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">EcoHuello</a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Traslados Diarios</a></li>
+          <li><a href="cambios.html" aria-current="page">Rutas y Transporte</a></li>
+          <li><a href="tecnologia.html">Acceso Fácil</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Rutas Óptimas en Bicicleta y Transporte Público</h1>
+      <p>Compara opciones sostenibles hacia las bibliotecas municipales y filtra trayectos según tu presupuesto diario.</p>
+    </section>
+
+    <div class="two-columns two-columns-equal">
+      <section class="card" aria-labelledby="comparador-titulo">
+        <h2 id="comparador-titulo">Comparador de Modo de Viaje</h2>
+        <div class="mode-selector" role="group" aria-label="Seleccionar modo de transporte">
+          <button type="button" class="mode-tab" data-modo="bicicleta" aria-pressed="true">Bicicleta</button>
+          <button type="button" class="mode-tab" data-modo="publico" aria-pressed="false">Transporte Público</button>
+        </div>
+
+        <div id="lista-rutas-modo" class="cards-grid" aria-live="polite"></div>
+
+        <div id="detalle-ruta-modo" class="mode-detail-box" aria-live="polite" hidden>
+          <div class="simulation-header">
+            <h3 id="detalle-modo-titulo">Detalle del Recorrido</h3>
+            <button type="button" id="cerrar-detalle-modo" class="btn-secondary">Cerrar</button>
+          </div>
+          <div id="detalle-modo-contenido"></div>
+        </div>
+      </section>
+
+      <aside class="card" aria-labelledby="costos-titulo">
+        <h2 id="costos-titulo">Rutas según mis costos</h2>
+        <form id="form-filtro-costos" class="search-form">
+          <div class="form-group">
+            <label for="presupuesto-diario">Presupuesto máximo diario (S/ pasaje o mantenimiento)</label>
+            <input type="number" id="presupuesto-diario" name="presupuesto-diario" min="0" max="20" step="0.5" value="4.5" required>
+          </div>
+          <button type="submit" class="btn-primary">Filtrar Opciones Económicas</button>
+        </form>
+
+        <div id="lista-rutas-economicas" class="cost-list" aria-live="polite"></div>
+      </aside>
+    </div>
+  </main>
+
+  <button type="button" id="btn-chat-flotante" class="floating-chat-btn" aria-expanded="false" aria-controls="panel-comunidad-ia" aria-label="Abrir preguntas y recomendaciones de la comunidad">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <aside id="panel-comunidad-ia" class="chat-drawer" aria-labelledby="chat-drawer-titulo" hidden>
+    <div class="chat-drawer-header">
+      <h2 id="chat-drawer-titulo">Comunidad y Verificación</h2>
+      <button type="button" id="btn-cerrar-chat" class="btn-secondary" aria-label="Cerrar ventana de mensajería">X</button>
+    </div>
+
+    <div class="chat-drawer-body">
+      <div class="community-feed" id="feed-comunidad" aria-live="polite">
+        <article class="community-msg">
+          <p class="msg-author">Mateo R. · Ciclista diario</p>
+          <p>La ciclovía de Av. Arequipa hasta la Biblioteca Central tiene biciparqueadero vigilado en la puerta lateral.</p>
+        </article>
+        <article class="community-msg">
+          <p class="msg-author">Lucía P. · Cambio a bus</p>
+          <p>El Corredor Azul 301 acepta tarjeta universitaria con medio pasaje directo hasta el paradero municipal.</p>
+        </article>
+      </div>
+
+      <form id="form-pregunta-comunidad" class="chat-form">
+        <div class="form-group">
+          <label for="input-pregunta-usuario">Publicar pregunta o recomendación</label>
+          <input type="text" id="input-pregunta-usuario" name="input-pregunta-usuario" placeholder="Ej. ¿Es segura la ciclovía norte de noche?" required>
+        </div>
+        <button type="submit" class="btn-secondary full-width">Publicar en Comunidad</button>
+      </form>
+
+      <div class="ai-verify-box">
+        <span class="ai-badge">Sugerido por IA</span>
+        <form id="form-verificar-ia">
+          <div class="form-group">
+            <label for="input-verificar-ia">Verificar recomendación con la IA</label>
+            <input type="text" id="input-verificar-ia" name="input-verificar-ia" placeholder="Pega una ruta o consejo para validar" required>
+          </div>
+          <button type="submit" class="btn-secondary full-width">Verificar Recomendación</button>
+        </form>
+        <div id="respuesta-verificacion-ia" class="ai-verify-result" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">
+      <p>EcoHuello - Red de Bibliotecas Municipales Sostenibles</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
